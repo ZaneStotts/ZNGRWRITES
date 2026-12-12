@@ -1,7 +1,296 @@
-/* Place your CSS styles in this file */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
 
-h1 {
+:root {
+    --background-color: seashell;
+    --accent-color: seashell;
+    --text-color: black;
+}
+
+.dark-mode {
+    --background-color: black;
+    --accent-color: black;
+    --text-color: seashell;
+}
+
+body {
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    max-width: 700px;
+    min-height: 100dvh;
+}
+
+/* Header styles */
+
+header {
+    background-color: var(--background-color);
+    left: 0;
+    padding: 3px 10px 5px 10px;
+    position: fixed;
+    margin: auto;
+    max-width: 700px;
+    right: 0;
+    top: 0;
+    transform: translateY(0);
+    transition: transform 0.4s ease-in-out;
+    width: 100%;
+}
+
+.header-hidden {
+    transform: translateY(-120%);
+}
+
+nav {
+    display: flex;
+    width: 100%;
+    z-index: 1;
+}
+
+.logo-container {
+    align-items: baseline;
+    display: flex;
+}
+
+.logo-container h1 {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+.logo-container h2 {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 400;
+    left: -2px;
+    position: relative;
+}
+
+.divider-container {
+    padding: 0 10px 0 10px;
+}
+
+.divider-container p {
+    color: var(--text-color);
+    font-family: Times New Roman;
+    font-size: 1.8rem;
+}
+
+.links-container {
+    align-self: flex-end;
+    flex: 1;
+    padding: 0 2px 3px 0;
+}
+
+.links-container ul {
+    display: flex;
+    flex-direction: row;
+    font-family: "Manrope", Arial;
+    font-size: 1.1rem;
+    font-weight: 400;
+    justify-content: space-between;
+    list-style-type: none;
+}
+
+.links-container li {
+    text-transform: lowercase;
+}
+
+.links-container li a {
+    color: var(--text-color);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    transition: 0.3s;
+}
+
+.links-container li a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--text-color);
+}
+
+.menu-button-container {
+    background-color: var(--background-color);
+    display: none;
+    text-align: right;
+    padding: 0 5px 0 0;
+}
+
+.menu-button-container button {
+    background-color: var(--background-color);
+    border: none;
+    cursor: pointer;
+}
+
+.menu-button-container i {
+    color: var(--text-color);
+    font-size: 1.5rem;
+    transition: 0.2s;
+}
+
+.menu-button-container i:hover {
+    transform: scale(1.2);
+}
+
+/* Header media queries */
+
+@media screen and (max-width: 500px) {
+    header nav {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .divider-container {
+        display: none;
+    }
+
+    .links-container {
+        flex-basis: 100%;
+        max-height: 0;
+        order: 3;
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out;
+    }
+
+    .links-container ul {
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .links-container li {
+        padding: 5px 0 0 0;
+    }
+
+    .menu-button-container {
+        display: block;
+        margin-left: auto;
+    }
+
+    header.menu-open .links-container {
+        border-top: 1px solid var(--text-color);
+        margin: 5px 0 0 0;
+        max-height: 300px;
+    }
+}
+
+@media screen and (max-width: 315px) {
+    .links-container ul,
+    .menu-button-container i {
+        font-size: 1.1rem;
+    }
+}
+
+/* Dark mode feature styles */
+
+.dark-mode-button {
+    background-color: var(--accent-color);
+    border: none;
+    bottom: 5px;
+    cursor: pointer;
+    position: fixed;
+    right: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.dark-mode-button:hover {
+    transform: scale(1.1);
+}
+
+.dark-mode-button i {
+    color: var(--text-color);
+    font-size: 2rem;
+}
+
+.dark-mode-button.dark-mode-hidden {
+    transform: translateY(50px);
+}
+
+/* Main page styles */
+
+main {
+    /* height: 100dvh; */
+    flex: 1;
+    padding: 120px 10px 0 10px;
+}
+
+/* Image section styles */
+
+.image-section {
+    padding: 20px 20px 20px 20px;
+}
+
+.image-container img {
+    border-radius: 50%;
+    display: block;
+    height: 200px;
+    margin: 10px auto 10px auto;
+    width: 200px;
+}
+
+/* Welcome section styles */
+
+.welcome-section {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 20px 20px;
+}
+
+.welcome-container h3 {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 2rem;
+    font-weight: 400;
     text-align: center;
-    font-family: "Source Sans Pro", sans-serif;
-    font-weight: normal;
+}
+
+/* Bio section styles */
+
+.bio-section {
+    margin: 0 auto 0 auto;
+    padding: 20px 20px 20px 20px;
+}
+
+.bio-container p {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: justify;
+}
+
+/* Footer styles */
+
+footer {
+    background-color: var(--background-color);
+    padding: 20px 0 0 0;
+    text-align: center;
+}
+
+footer p {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 0.8rem;
+    font-weight: 400;
+    padding: 10px 0 10px 0;
+}
+
+/* Footer media queries */
+
+@media screen and (max-width: 400px) {
+    footer img {
+        width: 25px;
+    }
+
+    footer p {
+        font-size: 0.8rem;
+    }
 }
