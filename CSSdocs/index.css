@@ -87,7 +87,7 @@ nav {
 .links-container {
     align-self: flex-end;
     flex: 1;
-    padding: 0 2px 3px 0;
+    padding: 0 1px 3px 0;
 }
 
 .links-container ul {
@@ -157,11 +157,10 @@ nav {
         max-height: 0;
         order: 3;
         overflow: hidden;
-        transition: max-height 0.5s ease-in-out;
+        transition: max-height 0.4s ease-in-out;
     }
 
     .links-container ul {
-        align-items: center;
         flex-direction: column;
     }
 
@@ -175,9 +174,9 @@ nav {
     }
 
     header.menu-open .links-container {
-        border-top: 1px solid var(--text-color);
-        margin: 5px 0 0 0;
-        max-height: 300px;
+        /* border-top: 1px solid var(--text-color); */
+        /* margin: 5px 0 0 0; */
+        max-height: 100px;
     }
 }
 
@@ -193,6 +192,7 @@ nav {
 .dark-mode-button {
     background-color: var(--accent-color);
     border: none;
+    border-radius: 50%;
     bottom: 5px;
     cursor: pointer;
     position: fixed;
