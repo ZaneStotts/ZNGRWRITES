@@ -3,6 +3,7 @@
     margin: 0;
     padding: 0;
     scroll-behavior: smooth;
+    transition: 0.4s ease-in-out;
 }
 
 :root {
@@ -31,14 +32,14 @@ body {
 header {
     background-color: var(--background-color);
     left: 0;
-    padding: 3px 10px 5px 10px;
+    padding: 3px 10px 1px 10px;
     position: fixed;
     margin: auto;
     max-width: 700px;
     right: 0;
     top: 0;
     transform: translateY(0);
-    transition: transform 0.4s ease-in-out;
+    transition: 0.4s ease-in-out;
     width: 100%;
 }
 
@@ -52,20 +53,20 @@ nav {
     z-index: 1;
 }
 
-.logo-container {
+.logo-container a {
+    color: var(--text-color);
     align-items: baseline;
     display: flex;
+    text-decoration: none;
 }
 
 .logo-container h1 {
-    color: var(--text-color);
     font-family: "Manrope", Arial;
     font-size: 1.7rem;
     font-weight: 800;
 }
 
 .logo-container h2 {
-    color: var(--text-color);
     font-family: "Manrope", Arial;
     font-size: 1.5rem;
     font-style: italic;
@@ -164,7 +165,7 @@ nav {
         flex-direction: column;
     }
 
-    .links-container li {
+    .links-container li:not(:first-child){
         padding: 5px 0 0 0;
     }
 
@@ -174,15 +175,16 @@ nav {
     }
 
     header.menu-open .links-container {
-        /* border-top: 1px solid var(--text-color); */
-        /* margin: 5px 0 0 0; */
         max-height: 100px;
     }
 }
 
-@media screen and (max-width: 315px) {
-    .links-container ul,
-    .menu-button-container i {
+@media screen and (max-width: 250px) {
+    .logo-container h1 {
+        font-size: 1.3rem;
+    }
+
+    .logo-container h2 {
         font-size: 1.1rem;
     }
 }
@@ -193,11 +195,11 @@ nav {
     background-color: var(--accent-color);
     border: none;
     border-radius: 50%;
-    bottom: 5px;
+    bottom: 10px;
     cursor: pointer;
     position: fixed;
     right: 10px;
-    transition: transform 0.3s ease-in-out;
+    transition: 0.4s ease-in-out;
 }
 
 .dark-mode-button:hover {
@@ -211,4 +213,136 @@ nav {
 
 .dark-mode-button.dark-mode-hidden {
     transform: translateY(50px);
+}
+
+/* Main page styles */
+
+main {
+    flex: 1;
+    padding: 110px 10px 0 10px;
+}
+
+/* Image section styles */
+
+.image-section {
+    padding: 20px 10px 20px 10px;
+}
+
+.image-container img {
+    border-radius: 50%;
+    display: block;
+    height: 200px;
+    margin: 10px auto 10px auto;
+    width: 200px;
+}
+
+/* Image section media queries */
+
+@media screen and (max-width: 350px) {
+    .image-container img {
+        height: 140px;
+        width: 140px;
+    }
+}
+
+@media screen and (max-width: 250px) {
+    .image-container img {
+        height: 100px;
+        width: 100px;
+    }
+}
+
+/* Welcome section styles */
+
+.welcome-section {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 10px 20px 10px;
+}
+
+.welcome-container h3 {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 2rem;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* Welcome section media queries */
+
+@media screen and (max-width: 350px) {
+    .welcome-container h3 {
+        font-size: 1.7rem;
+    }
+}
+
+@media screen and (max-width: 250px) {
+    .welcome-container h3 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Bio section styles */
+
+.bio-section {
+    margin: 0 auto 0 auto;
+    padding: 20px 10px 20px 10px;
+}
+
+.bio-container p {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: justify;
+}
+
+/* Bio section media queries */
+
+@media screen and (max-width: 350px) {
+    .bio-container p {
+        font-size: 1rem;
+    }
+}
+
+/* No-content section styles */
+
+.no-content-section {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 10px 20px 10px;
+}
+
+.no-content-container h4 {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 1.1rem;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* Footer styles */
+
+footer {
+    background-color: var(--background-color);
+    padding: 20px 0 0 0;
+    text-align: center;
+}
+
+footer p {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 0.8rem;
+    font-weight: 400;
+    padding: 10px 0 10px 0;
+}
+
+/* Footer media queries */
+
+@media screen and (max-width: 250px) {
+    footer p {
+        font-size: 0.7rem;
+    }
 }
