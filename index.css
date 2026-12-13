@@ -23,7 +23,7 @@ body {
     display: flex;
     flex-direction: column;
     margin: auto;
-    max-width: 700px;
+    max-width: 750px;
     min-height: 100dvh;
 }
 
@@ -35,7 +35,7 @@ header {
     padding: 3px 10px 1px 10px;
     position: fixed;
     margin: auto;
-    max-width: 700px;
+    max-width: 750px;
     right: 0;
     top: 0;
     transform: translateY(0);
@@ -280,6 +280,7 @@ main {
 @media screen and (max-width: 250px) {
     .welcome-container h3 {
         font-size: 1.4rem;
+        word-wrap: break-word;
     }
 }
 
@@ -303,8 +304,11 @@ main {
 @media screen and (max-width: 350px) {
     .bio-container p {
         font-size: 1rem;
+        word-wrap: break-word;
     }
 }
+
+/* Anecdotes page and Fanfiction page styles */
 
 /* No-content section styles */
 
@@ -321,6 +325,130 @@ main {
     font-size: 1.1rem;
     font-weight: 400;
     text-align: center;
+}
+
+/* No-content section media queries */
+
+@media screen and (max-width: 350px) {
+    .no-content-container h4 {
+        font-size: 1rem;
+        word-wrap: break-word;
+    }
+}
+
+/* Stories page styles */
+
+.stories-section {
+    padding: 30px 0 0 0;
+}
+
+.title-container h4 a {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 2.2rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    transition: 0.3s;
+}
+
+.title-container h4 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--text-color);
+}
+
+.summary-container h5 {
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: "Manrope", Arial;
+    font-weight: 400;
+}
+
+.details-container {
+    display: flex;
+}
+
+.details-icon-list {
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    height: auto;
+    justify-content: space-between;
+    list-style-type: none;
+    padding: 5px 7px 5px 0;
+}
+
+.details-text-list {
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    font-family: "Manrope", Arial;
+    font-size: 0.9rem;
+    font-weight: 400;
+    justify-content: space-between;
+    height: auto;
+    list-style-type: none;
+    padding: 5px 0 5px 0;
+}
+
+/* Stories page media queries */
+
+@media screen and (max-width: 250px) {
+    .details-icon-list,
+    .details-text-list {
+        font-size: 0.8rem;
+        word-wrap: break-word;
+    }
+}
+
+/* Individual story styles */
+
+.story-title-container h6 {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 2.2rem;
+    font-weight: 500;
+    padding: 30px 0 55px 0;
+}
+
+.text-section {
+    padding: 55px 0 0 0;
+}
+
+.text-container {
+    color: var(--text-color);
+    font-family: "Manrope", Arial;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.text-container p {
+    padding: 0 0 20px 0;
+}
+
+/* Individual story media queries */
+
+@media screen and (max-width: 650px) {
+    .story-title-container h6,
+    .title-container h4 a {
+        font-size: 1.8rem;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .story-title-container h6,
+    .title-container h4 a {
+        font-size: 1.5rem;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .story-title-container h6,
+    .title-container h4 a {
+        font-size: 1.2rem;
+        word-wrap: break-word;
+    }
 }
 
 /* Footer styles */
