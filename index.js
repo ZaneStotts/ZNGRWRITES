@@ -91,7 +91,7 @@ document.addEventListener("click", (event) => {
   // This line returns true if a click is inside the header
   // Makes sure not to close header if click occurs inside it
   // "event.target" stores information about what element was clicked on
-  if (header.contains(event.target)) return;
+  if (menuButton.contains(event.target)) return;
 
   // This line tells header to close by removing "menu-open" class if a click occurs anywhere outside the header
   header.classList.remove("menu-open");
@@ -164,3 +164,51 @@ if (lineHeightButton && textContainer) {
         textContainer.style.lineHeight = lineHeights[currentLineHeight];
     });
 }
+
+
+
+// KEEP HEADER AND BUTTONS VISIBLE WHEN ADJUSTING TEXT
+
+// Makes the header and text adjustment buttons visible
+function showTextControls() {
+
+    // Temporarily prevents the scroll listener from hiding controls
+    keepControlsVisible = true;
+
+    // Makes the header visible
+    header.classList.remove("header-hidden");
+
+    // Makes the text size button visible
+    if (textSizeButton) {
+        textSizeButton.classList.remove("text-size-hidden");
+    }
+
+    // Makes the line height button visible
+    if (lineHeightButton) {
+        lineHeightButton.classList.remove("line-height-hidden");
+    }
+}
+
+// Keeps controls visible when the text size button is clicked
+if (textSizeButton) {
+    textSizeButton.addEventListener("click", showTextControls);
+}
+
+// Keeps controls visible when the line height button is clicked
+if (lineHeightButton) {
+    lineHeightButton.addEventListener("click", showTextControls);
+}
+
+
+
+// RESTORE NORMAL SCROLLING BEHAVIOR
+
+// Detects manual scrolling on mobile devices
+window.addEventListener("touchmove", () => {
+    keepControlsVisible = false;
+}, { passive: true });
+
+// Detects mouse wheel scrolling
+window.addEventListener("wheel", () => {
+    keepControlsVisible = false;
+}, { passive: true });
