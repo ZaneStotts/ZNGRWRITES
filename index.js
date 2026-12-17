@@ -49,11 +49,27 @@ window.addEventListener("scroll", () => {
 
         darkModeButton.classList.add("dark-mode-hidden");
 
+        if (textSizeButton) {
+            textSizeButton.classList.add("text-size-hidden");
+        }
+
+        if (lineHeightButton) {
+            lineHeightButton.classList.add("line-height-hidden");
+        }
+
     // This line tells website to remove "header-hidden" class and allow header to be seen if user scrolls up
     } else {
         header.classList.remove("header-hidden");
 
         darkModeButton.classList.remove("dark-mode-hidden");
+
+        if (textSizeButton) {
+            textSizeButton.classList.remove("text-size-hidden");
+        }
+
+        if (lineHeightButton) {
+            lineHeightButton.classList.remove("line-height-hidden");
+        }
     }
 
     // This line updates the value of lastScroll to the currentScroll value
@@ -88,6 +104,10 @@ document.addEventListener("click", (event) => {
 // This variable constant represents the dark mode button itself
 const darkModeButton = document.querySelector(".dark-mode-button");
 
+const textSizeButton = document.querySelector(".text-size-button");
+
+const lineHeightButton = document.querySelector(".line-height-button");
+
 // This variable constant represents the <html> element
 const root = document.documentElement;
 
@@ -112,3 +132,35 @@ darkModeButton.addEventListener("click", () => {
     // This line asks if isDark is true ("dark") or false ("light") and stores the answer in "colorKey"
     localStorage.setItem("colorKey", isDark ? "dark" : "light");
 });
+
+
+
+// INCREASE TEXT SIZE FEATURE
+
+const textContainer = document.querySelector(".text-container");
+
+const fontSizes = ["1rem", "1.1rem", "1.2rem", "1.3rem"];
+
+let currentSize = 0;
+
+if (textSizeButton && textContainer) {
+    textSizeButton.addEventListener("click", function() {
+        currentSize = (currentSize + 1) % fontSizes.length;
+        textContainer.style.fontSize = fontSizes[currentSize];
+    });
+}
+
+
+
+// INCREASE LINE HEIGHT FEATURE
+
+const lineHeights = ["1.4", "1.7", "2", "2.3"];
+
+let currentLineHeight = 0;
+
+if (lineHeightButton && textContainer) {
+    lineHeightButton.addEventListener("click", function() {
+        currentLineHeight = (currentLineHeight + 1) % lineHeights.length;
+        textContainer.style.lineHeight = lineHeights[currentLineHeight];
+    });
+}
