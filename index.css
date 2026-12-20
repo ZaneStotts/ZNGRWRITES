@@ -332,7 +332,7 @@ main {
 .title-container h4 a {
     color: var(--text-color);
     font-family: "Manrope", Arial;
-    font-size: 1.7rem;
+    font-size: 2.5rem;
     font-weight: 600;
     text-decoration: underline;
     text-decoration-color: transparent;
@@ -457,13 +457,15 @@ main {
 /* Individual story media queries */
 
 @media screen and (max-width: 750px) {
-    .story-title-container h6 {
+    .story-title-container h6,
+    .title-container h4 a {
         font-size: 2.2rem;
     }
 }
 
 @media screen and (max-width: 650px) {
-    .story-title-container h6 {
+    .story-title-container h6,
+    .title-container h4 a {
         font-size: 1.8rem;
     }
 }

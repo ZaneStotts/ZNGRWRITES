@@ -32,6 +32,8 @@ navLinks.forEach(link => {
 // The value of this variable is used to compare against future scroll positions in order to detect if user is scrolling up or down
 let lastScroll = window.scrollY;
 
+let keepControlsVisible = false;
+
 // This event listener listens for every time page is scrolled
 window.addEventListener("scroll", () => {
 
@@ -41,6 +43,11 @@ window.addEventListener("scroll", () => {
     // This variable constant represents user's current scroll position
     // The value of this variable is compared against lastScroll to determine scroll direction
     const currentScroll = window.scrollY;
+
+    if (keepControlsVisible) {
+        lastScroll = currentScroll;
+        return;
+    }
 
     // This if statement tracks if user scrolls down
     // If currentScroll is greater than lastScroll and also more than 30 pixels from the top, then it activates the "header-hidden" class in order to make header slide up
