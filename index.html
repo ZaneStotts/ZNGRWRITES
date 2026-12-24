@@ -3,11 +3,12 @@
     <head>
         <meta charset="utf-8" lang="en">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>ZNGRwrites | home</title>
+        <title>home | ZNGRwrites</title>
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="./ZNGRwrites_favicon.png">
         <!-- Link to CSS files -->
         <link rel="stylesheet" href="./index.css">
+        <link rel="stylesheet" href="/header/header.css">
         <!-- Link to Font Awesome -->
         <script src="https://kit.fontawesome.com/619bfd8718.js" crossorigin="anonymous"></script>
         <!-- Link to Google Fonts -->
@@ -16,49 +17,8 @@
         <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
     </head>
     <body>
-        <header>
-            <nav>
-                <div class="logo-container">
-                    <a href="">
-                        <h1>
-                            ZNGR
-                        </h1>
-                        <h2>
-                            writes
-                        </h2>
-                    </a>
-                </div>
-                <div class="divider-container">
-                    <p>
-                        |
-                    </p>
-                </div>
-                <div class="links-container">
-                    <ul>
-                        <li>
-                            <a href="./HTMLdocs/fanfiction.html">
-                                Fanfiction
-                            </a>
-                        </li>
-                        <li>
-                            <a href="./HTMLdocs/journal.html">
-                                Journal
-                            </a>
-                        </li>
-                        <li>
-                            <a href="./HTMLdocs/stories.html">
-                                Stories
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="menu-button-container">
-                    <button class="open-menu">
-                        <i class="fa-solid fa-ellipsis"></i>
-                    </button>
-                </div>
-            </nav>
-        </header>
+        <div id="header-container">
+        </div>
         <div class="dark-mode-container">
             <button class="dark-mode-button">
                 <i class="fa-regular fa-lightbulb"></i>
@@ -84,21 +44,6 @@
                     </p>
                 </div>
             </section>
-            <!--
-            <section class="subscribe-section">
-                <div class="subscribe-text">
-                    <p>
-                        Subscribe
-                    </p>
-                </div>
-                <form class="subscribe-container">
-                    <input autocomplete="on" name="subscribe" placeholder="Enter email address" type="email">
-                    <button class="subscribe-button">
-                        <i class="fa-solid fa-envelope"></i>
-                    </button>
-                </form>
-            </section>
-            -->
         </main>
         <footer>
             <p>
@@ -107,6 +52,8 @@
                 All rights reserved
             </p>
         </footer>
+        <script src="/header/header.js">
+        </script>
         <script src="./index.js">
         </script>
     </body>

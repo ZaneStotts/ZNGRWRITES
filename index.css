@@ -411,6 +411,10 @@ main {
     text-decoration-color: var(--accent-color);
 }
 
+.summary-container {
+    text-align: justify;
+}
+
 .summary-container h5 {
     color: var(--text-color);
     font-size: 0.9rem;
@@ -421,6 +425,7 @@ main {
 
 .details-container {
     display: flex;
+    text-align: justify;
 }
 
 .details-icon-list {
@@ -512,6 +517,7 @@ main {
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.4;
+    text-align: justify;
 }
 
 .text-container p {
