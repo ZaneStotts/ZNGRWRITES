@@ -8,6 +8,9 @@
         <link rel="icon" type="image/png" href="../ZNGRwrites_favicon.png">
         <!-- Link to CSS files -->
         <link rel="stylesheet" href="../index.css">
+        <link rel="stylesheet" href="/header/header.css">
+        <link rel="stylesheet" href="/footer/footer.css">
+        <link rel="stylesheet" href="/darkmode/darkmode.css">
         <!-- Link to Font Awesome -->
         <script src="https://kit.fontawesome.com/619bfd8718.js" crossorigin="anonymous"></script>
         <!-- Link to Google Fonts -->
@@ -16,53 +19,9 @@
         <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
     </head>
     <body>
-        <header>
-            <nav>
-                <div class="logo-container">
-                    <a href="../index.html">
-                        <h1>
-                            ZNGR
-                        </h1>
-                        <h2>
-                            writes
-                        </h2>
-                    </a>
-                </div>
-                <div class="divider-container">
-                    <p>
-                        |
-                    </p>
-                </div>
-                <div class="links-container">
-                    <ul>
-                        <li>
-                            <a href="../HTMLdocs/fanfiction.html">
-                                Fanfiction
-                            </a>
-                        </li>
-                        <li>
-                            <a href="../HTMLdocs/journal.html">
-                                Journal
-                            </a>
-                        </li>
-                        <li>
-                            <a href="../HTMLdocs/stories.html">
-                                Stories
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="menu-button-container">
-                    <button class="open-menu">
-                        <i class="fa-solid fa-ellipsis"></i>
-                    </button>
-                </div>
-            </nav>
-        </header>
-        <div class="dark-mode-container">
-            <button class="dark-mode-button">
-                <i class="fa-regular fa-lightbulb"></i>
-            </button>
+        <div id="header-container">
+        </div>
+        <div id="darkmode-container">
         </div>
         <main>
             <section class="story-title-section">
@@ -72,69 +31,73 @@
                     </h6>
                 </div>
                 <div class="details-container">
-                    <ul class="details-icon-list">
-                        <li>
-                            <i class="fa-solid fa-book-bookmark"></i>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-calendar-days"></i>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-clock"></i>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-folder-closed"></i>
-                        </li>
-                        <!--
-                        <li>
-                            <i class="fa-solid fa-eye"></i>
-                        </li>
-                        -->
-                        <li>
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </li>
-                    </ul>
-                    <ul class="details-text-list">
-                        <li>
-                            <b>
-                                Chapter:
-                            </b>
-                            1
-                        </li>
-                        <li>
-                            <b>
-                                Date:
-                            </b>
-                            December 15, 2026
-                        </li>
-                        <li>
-                            <b>
-                                Read time:
-                            </b>
-                            18 minutes
-                        </li>
-                        <li>
-                            <b>
-                                Status:
-                            </b>
-                            Complete
-                        </li>
-                        <!--
-                        <li>
-                            <b>
-                                Views:
-                            </b>
-                            1
-                        </li>
-                        -->
-                        <li>
-                            <b>
-                                This is a work of fiction.
-                            </b>
-                            Names, characters, and incidents portrayed are products of the author's imagination. Any resemblance to actual persons, living or dead, or real events is purely coincidental.
-                        </li>
-                    </ul>
-                </div>
+                        <ul class="details-icon-list">
+                            <li>
+                                <i class="fa-solid fa-book-bookmark"></i>
+                            </li>
+                            <!--
+                            <li>
+                                <i class="fa-solid fa-message"></i>
+                            </li>
+                            -->
+                            <li>
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-clock"></i>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-folder-closed"></i>
+                            </li>
+                            <!--
+                            <li>
+                                <i class="fa-solid fa-eye"></i>
+                            </li>
+                            -->
+                        </ul>
+                        <ul class="details-text-list">
+                            <li>
+                                <b>
+                                    Chapters:
+                                </b>
+                                1
+                            </li>
+                            <!--
+                            <li>
+                                <b>
+                                    Comments:
+                                </b>
+                                1
+                            </li>
+                            -->
+                            <li>
+                                <b>
+                                    Date:
+                                </b>
+                                December 15, 2026
+                            </li>
+                            <li>
+                                <b>
+                                    Read time:
+                                </b>
+                                18 minutes
+                            </li>
+                            <li>
+                                <b>
+                                    Status:
+                                </b>
+                                Complete
+                            </li>
+                            <!--
+                            <li>
+                                <b>
+                                    Views:
+                                </b>
+                                1
+                            </li>
+                            -->
+                        </ul>
+                    </div>
             </section>
             <section class="buttons-section">
                 <div class="buttons-container">
@@ -696,13 +659,14 @@
                 </div>
             </section>
         </main>
-        <footer>
-            <p>
-                &copy; 2027 ZNGRsites
-                <br>
-                All rights reserved
-            </p>
-        </footer>
+        <div id="footer-container">
+        </div>
+        <script src="/header/header.js">
+        </script>
+        <script src="/footer/footer.js">
+        </script>
+        <script src="/darkmode/darkmode.js">
+        </script>
         <script src="../index.js">
         </script>
     <body>

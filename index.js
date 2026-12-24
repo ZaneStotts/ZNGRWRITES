@@ -1,39 +1,3 @@
-// DARK MODE FEATURE
-
-// This variable constant represents the dark mode button itself
-const darkModeButton = document.querySelector(".dark-mode-button");
-
-const textSizeButton = document.querySelector(".text-size-button");
-
-const lineHeightButton = document.querySelector(".line-height-button");
-
-// This variable constant represents the <html> element
-const root = document.documentElement;
-
-// "colorKey" stores user's color preference
-// This line tells the website to activate "dark-mode" class if "dark" is the value last saved in "colorKey"
-if (localStorage.getItem("colorKey") === "dark") {
-    root.classList.add("dark-mode");
-}
-
-// This line adds an event listener that runs an arrow function when dark mode button is clicked
-darkModeButton.addEventListener("click", () => {
-
-    // This line adds or removes the "dark-mode" class to the <html> element
-    root.classList.toggle("dark-mode");
-
-    // This line asks if root (which is the <html> element) contains the "dark-mode class"
-    // This variable constant stores boolean values, true ("dark") or false ("light")
-    const isDark = root.classList.contains("dark-mode");
-
-    // This line saves the current color preference to localStorage
-    // Used a ternary operator as a compacted if else statement
-    // This line asks if isDark is true ("dark") or false ("light") and stores the answer in "colorKey"
-    localStorage.setItem("colorKey", isDark ? "dark" : "light");
-});
-
-
-
 // INCREASE TEXT SIZE FEATURE
 
 const textContainer = document.querySelector(".text-container");

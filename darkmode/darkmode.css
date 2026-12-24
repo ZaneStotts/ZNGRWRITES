@@ -1,0 +1,16 @@
+.darkmode-button {
+    background-color: transparent;
+    border: none;
+    bottom: 1px;
+    color: var(--accent-color);
+    cursor: pointer;
+    font-size: 2rem;
+    padding: 5px 5px 5px 5px;
+    position: fixed;
+    right: 5px;
+    transition: 0.4s ease-in-out;
+}
+
+.darkmode-button.darkmode-hidden {
+    transform: translateX(50px);
+}
