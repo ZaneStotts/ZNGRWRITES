@@ -46,38 +46,23 @@ function initializeHeader() {
 
 
 
-    // DISAPPEAR HEADER ON SCROLL FEATURE
+    // HEADER VISIBILITY FEATURE
 
-    // This variable represents the user's initial scroll position
-    // Uses "let" instead of "const" because the value will be changing
-    // The value of this variable is used to compare against future scroll positions in order to detect if user is scrolling up or down
-    let lastScroll = window.scrollY;
+    // This event listener receives notifications from index.js
+    // It tells the header whether it should be hidden or visible
+    window.addEventListener("controlsVisibility", (event) => {
 
-    // This event listener listens for every time page is scrolled
-    window.addEventListener("scroll", () => {
-
-        // This line tells the header not to move out out of view if menu is open
-        if (header.classList.contains("menu-open")) return;
-
-        // This variable constant represents user's current scroll position
-        // The value of this variable is compared against lastScroll to determine scroll direction
-        const currentScroll = window.scrollY;
-
-        // This if statement tracks if user scrolls down
-        // If currentScroll is greater than lastScroll and also more than 30 pixels from the top, then it activates the "header-hidden" class in order to make header slide up
-        if (currentScroll > lastScroll && currentScroll > 30) {
-            header.classList.add("header-hidden");
-
-        // This line tells website to remove "header-hidden" class and allow header to be seen if user scrolls up
-        } else {
+        // If the navigation menu is open, keep the header visible
+        if (header.classList.contains("menu-open")) {
             header.classList.remove("header-hidden");
+            return;
         }
 
-        // This line updates the value of lastScroll to the currentScroll value
-        // This needs to happen so lastScroll can againcompare values with currentScroll when another scroll event occurs
-        lastScroll = currentScroll;
+        // Adds "header-hidden" when event.detail.hidden is true
+        // Removes "header-hidden" when event.detail.hidden is false
+        header.classList.toggle("header-hidden", event.detail.hidden);
     });
-
+    
 
 
     // CLICK OUTSIDE HEADER TO CLOSE FEATURE

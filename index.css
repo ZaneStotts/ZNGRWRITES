@@ -147,81 +147,6 @@ main {
     }
 }
 
-/* Stories page styles */
-
-.stories-section {
-    padding: 30px 0 0 0;
-}
-
-.title-container h4 a {
-    color: var(--text-color);
-    font-family: var(--main-font), var(--fallback-font);
-    font-size: 2.5rem;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-}
-
-.title-container h4 a:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--accent-color);
-}
-
-.summary-container {
-    text-align: justify;
-}
-
-.summary-container h5 {
-    color: var(--text-color);
-    font-size: 0.9rem;
-    font-family: var(--main-font), var(--fallback-font);
-    font-weight: 400;
-    padding: 5px 0 10px 0;
-}
-
-.details-container {
-    display: flex;
-    text-align: justify;
-}
-
-.details-icon-list {
-    color: var(--accent-color);
-    display: flex;
-    flex-direction: column;
-    font-size: 0.9rem;
-    height: auto;
-    list-style-type: none;
-    padding: 0 7px 0 0;
-}
-
-.details-icon-list li,
-.details-text-list li {
-    line-height: 1.4;
-    padding: 0 0 2px 0;
-}
-
-.details-text-list {
-    color: var(--text-color);
-    display: flex;
-    flex-direction: column;
-    font-family: var(--main-font), var(--fallback-font);
-    font-size: 0.9rem;
-    font-weight: 400;
-    height: auto;
-    list-style-type: none;
-}
-
-/* Stories page media queries */
-
-@media screen and (max-width: 250px) {
-    .details-icon-list,
-    .details-text-list,
-    .disclaimer-container {
-        font-size: 0.8rem;
-        word-wrap: break-word;
-    }
-}
-
 /* Individual story styles */
 
 .story-title-container h6 {
@@ -287,29 +212,25 @@ main {
 /* Individual story media queries */
 
 @media screen and (max-width: 750px) {
-    .story-title-container h6,
-    .title-container h4 a {
+    .story-title-container h6 {
         font-size: 2.2rem;
     }
 }
 
 @media screen and (max-width: 650px) {
-    .story-title-container h6,
-    .title-container h4 a {
+    .story-title-container h6 {
         font-size: 1.8rem;
     }
 }
 
 @media screen and (max-width: 550px) {
-    .story-title-container h6,
-    .title-container h4 a {
+    .story-title-container h6 {
         font-size: 1.5rem;
     }
 }
 
 @media screen and (max-width: 450px) {
-    .story-title-container h6,
-    .title-container h4 a {
+    .story-title-container h6 {
         font-size: 1.2rem;
         word-wrap: break-word;
     }

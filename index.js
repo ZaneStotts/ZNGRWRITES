@@ -1,77 +1,59 @@
-// INCREASE TEXT SIZE FEATURE
+// SCROLL VISIBILITY FEATURE
 
-const textContainer = document.querySelector(".text-container");
+// Stores the user's previous scroll position
+let lastScroll = window.scrollY;
 
-const fontSizes = ["1rem", "1.1rem", "1.2rem", "1.3rem"];
+// Prevents automatic scrolling caused by text adjustments
+// from hiding the header and buttons
+let keepControlsVisible = false;
 
-let currentSize = 0;
-
-if (textSizeButton && textContainer) {
-    textSizeButton.addEventListener("click", function() {
-        currentSize = (currentSize + 1) % fontSizes.length;
-        textContainer.style.fontSize = fontSizes[currentSize];
-    });
-}
-
-
-
-// INCREASE LINE HEIGHT FEATURE
-
-const lineHeights = ["1.4", "1.7", "2", "2.3"];
-
-let currentLineHeight = 0;
-
-if (lineHeightButton && textContainer) {
-    lineHeightButton.addEventListener("click", function() {
-        currentLineHeight = (currentLineHeight + 1) % lineHeights.length;
-        textContainer.style.lineHeight = lineHeights[currentLineHeight];
-    });
-}
-
-
-
-// KEEP HEADER AND BUTTONS VISIBLE WHEN ADJUSTING TEXT
-
-// Makes the header and text adjustment buttons visible
-function showTextControls() {
-
-    // Temporarily prevents the scroll listener from hiding controls
+// Makes the header and buttons visible after a text adjustment
+window.addEventListener("showReadingControls", () => {
     keepControlsVisible = true;
+    updateControlsVisibility(false);
+});
 
-    // Makes the header visible
-    header.classList.remove("header-hidden");
-
-    // Makes the text size button visible
-    if (textSizeButton) {
-        textSizeButton.classList.remove("text-size-hidden");
-    }
-
-    // Makes the line height button visible
-    if (lineHeightButton) {
-        lineHeightButton.classList.remove("line-height-hidden");
-    }
-}
-
-// Keeps controls visible when the text size button is clicked
-if (textSizeButton) {
-    textSizeButton.addEventListener("click", showTextControls);
-}
-
-// Keeps controls visible when the line height button is clicked
-if (lineHeightButton) {
-    lineHeightButton.addEventListener("click", showTextControls);
-}
-
-
-
-// RESTORE NORMAL SCROLLING BEHAVIOR
-
-// Detects manual scrolling on mobile devices
+// Restores normal scrolling when the user scrolls manually
 window.addEventListener("touchmove", () => {
     keepControlsVisible = false;
 }, { passive: true });
 
-// Detects mouse wheel scrolling
 window.addEventListener("wheel", () => {
     keepControlsVisible = false;
 }, { passive: true });
+
+// Controls visibility of the header and buttons
+function updateControlsVisibility(hidden) {
+
+    // Notify each component whether it should hide
+    window.dispatchEvent(new CustomEvent("controlsVisibility", {
+        detail: { hidden: hidden }
+    }));
+}
+
+// Detects scrolling direction
+window.addEventListener("scroll", () => {
+
+    const currentScroll = window.scrollY;
+
+    // Keep the header and buttons visible while the menu is open
+    const header = document.querySelector("header");
+
+    if (header && header.classList.contains("menu-open")) {
+        lastScroll = currentScroll;
+        return;
+    }
+
+    // Ignore automatic scrolling caused by text adjustments
+    if (keepControlsVisible) {
+        lastScroll = currentScroll;
+        return;
+    }
+
+    // Hide controls when scrolling down, show when scrolling up
+    const shouldHide = currentScroll > lastScroll && currentScroll > 30;
+
+    updateControlsVisibility(shouldHide);
+
+    lastScroll = currentScroll;
+});
