@@ -1,5 +1,3 @@
-// DARK MODE FEATURE
-
 // This variable constant represents the <html> element
 const root = document.documentElement;
 
@@ -20,18 +18,12 @@ function initializeDarkMode() {
     // If it doesn't exist, then stop and exit the function
     if (!darkModeButton) return;
 
-
-
-    // DARK MODE BUTTON VISIBILITY FEATURE
-
     // Listens for visibility changes from index.js
     window.addEventListener("controlsVisibility", (event) => {
 
         // Hides or reveals the dark mode button
         darkModeButton.classList.toggle("darkmode-hidden", event.detail.hidden);
     });
-
-
 
     // This line adds an event listener that runs an arrow function when dark mode button is clicked
     darkModeButton.addEventListener("click", () => {

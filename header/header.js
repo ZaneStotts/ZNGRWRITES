@@ -1,17 +1,29 @@
+// This line creates an asynchronous function called "loadHeader" responsible for loading header
 async function loadHeader() {
-    try {
-        const response = await fetch("/header/header.html");
 
-        if (!response.ok) {
+    // This try statement attempts to execute the code inside it
+    // If an error occurs inside the code block, the script will control it through a catch block at the bottom
+    try {
+
+        // This line requests header HTML and waits for the response
+        // Response is stored in constant variable called "requestHeader"
+        const requestHeader = await fetch("/header/header.html");
+
+        // This if statement tells script to throw error if the header HTML request returns false
+        if (!requestHeader.ok) {
             throw new Error("Header could not be loaded.");
         }
 
-        const html = await response.text();
+        // This line requests the header HTML as a string and stores it in the constant variable "headerHtml"
+        const headerHtml = await requestHeader.text();
 
-        document.getElementById("header-container").innerHTML = html;
+        // This line displays the header HTML in the "header-container" element by inserting the string requested in the previous line
+        document.getElementById("header-container").innerHTML = headerHtml;
 
+        // Calls the initializeHeader function containing the code for the header JavaScript features
         initializeHeader();
 
+    // This catch block displays an error in the browser console if one occurs
     } catch (error) {
         console.error("Error loading header:", error);
     }
@@ -85,4 +97,5 @@ function initializeHeader() {
 
 }
 
+// Calls the loadHeader function to begin loading website header
 loadHeader();
